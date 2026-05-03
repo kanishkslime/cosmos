@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultra Web OS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- BOOT SCREEN -->
+  <div id="boot">
+    <h1>Ultra OS</h1>
+    <p>Booting...</p>
+  </div>
+
+  <!-- LOCK SCREEN -->
+  <div id="lock">
+    <h2>🔐 Locked</h2>
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="unlock()">Unlock</button>
+  </div>
+
+  <!-- DESKTOP -->
+  <div id="desktop">
+
+    <div class="icon" onclick="openApp('notes')">📝<br>Notes</div>
+    <div class="icon" onclick="openApp('calc')">🧮<br>Calculator</div>
+    <div class="icon" onclick="openApp('browser')">🌐<br>Browser</div>
+
+    <!-- TASKBAR -->
+    <div id="taskbar">
+      <button onclick="toggleStart()">☰</button>
+      <div id="clock"></div>
+    </div>
+
+    <!-- START MENU -->
+    <div id="startMenu">
+      <p onclick="openApp('notes')">📝 Notes</p>
+      <p onclick="openApp('calc')">🧮 Calculator</p>
+      <p onclick="toggleDark()">🌙 Toggle Theme</p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
