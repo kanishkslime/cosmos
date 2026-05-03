@@ -2,50 +2,370 @@
 <html>
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ultra Web OS</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Web OS v2 Pro</title>
+
+    <style>
+        :root {
+            --bg1: #667eea;
+            --bg2: #764ba2;
+            --glass: rgba(255, 255, 255, .2);
+            --text: #fff;
+            --accent: #00f2fe;
+        }
+
+        body.dark {
+            --bg1: #141e30;
+            --bg2: #243b55;
+            --glass: rgba(0, 0, 0, .4);
+            --text: #fff;
+            --accent: #ff4d6d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI;
+        }
+
+        body {
+            overflow: hidden;
+            height: 100vh;
+            color: var(--text);
+        }
+
+        /* Desktop */
+        .desktop {
+            height: 100vh;
+            background: linear-gradient(-45deg, var(--bg1), var(--bg2), #00f2fe, #4facfe);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            position: relative;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Big Clock */
+        .big-clock {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 70px;
+            font-weight: bold;
+            background: var(--glass);
+            padding: 20px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+            pointer-events: none;
+        }
+
+        /* Icons */
+        .icon {
+            width: 90px;
+            text-align: center;
+            margin: 15px;
+            cursor: pointer;
+            display: inline-block;
+            transition: .3s;
+        }
+
+        .icon:hover {
+            transform: scale(1.1);
+        }
+
+        .icon span {
+            font-size: 35px;
+            display: block
+        }
+
+        /* Window */
+        .window {
+            position: absolute;
+            top: 120px;
+            left: 200px;
+            width: 450px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .4);
+            animation: pop .3s ease;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .title {
+            padding: 10px;
+            background: var(--accent);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            border-radius: 15px 15px 0 0;
+            cursor: move;
+        }
+
+        .content {
+            padding: 15px
+        }
+
+        /* Taskbar */
+        .taskbar {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--glass);
+            padding: 10px 25px;
+            border-radius: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        #volume {
+            width: 70px
+        }
+
+        /* Notification Panel */
+        .notify {
+            position: absolute;
+            right: 20px;
+            bottom: 80px;
+            width: 260px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 15px;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification {
+            background: rgba(255, 255, 255, .2);
+            padding: 8px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Lock */
+        .lock {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            background: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 10px;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- BOOT SCREEN -->
-  <div id="boot">
-    <h1>Ultra OS</h1>
-    <p>Booting...</p>
-  </div>
-
-  <!-- LOCK SCREEN -->
-  <div id="lock">
-    <h2>🔐 Locked</h2>
-    <input type="password" id="password" placeholder="Enter Password">
-    <button onclick="unlock()">Unlock</button>
-  </div>
-
-  <!-- DESKTOP -->
-  <div id="desktop">
-
-    <div class="icon" onclick="openApp('notes')">📝<br>Notes</div>
-    <div class="icon" onclick="openApp('calc')">🧮<br>Calculator</div>
-    <div class="icon" onclick="openApp('browser')">🌐<br>Browser</div>
-
-    <!-- TASKBAR -->
-    <div id="taskbar">
-      <button onclick="toggleStart()">☰</button>
-      <div id="clock"></div>
+    <div class="lock" id="lock">
+        <h2>🔐 Enter Password</h2>
+        <input type="password" id="pass" placeholder="1234">
+        <br><br>
+        <button onclick="unlock()">Unlock</button>
     </div>
 
-    <!-- START MENU -->
-    <div id="startMenu">
-      <p onclick="openApp('notes')">📝 Notes</p>
-      <p onclick="openApp('calc')">🧮 Calculator</p>
-      <p onclick="toggleDark()">🌙 Toggle Theme</p>
+    <div class="desktop" id="desktop">
+
+        <div class="big-clock" id="bigClock"></div>
+
+        <div class="icon" onclick="openApp('file')"><span>📂</span>Files</div>
+        <div class="icon" onclick="openApp('browser')"><span>🌐</span>Browser</div>
+        <div class="icon" onclick="openApp('music')"><span>🎵</span>Music</div>
+        <div class="icon" onclick="openApp('notes')"><span>📝</span>Notes</div>
+        <div class="icon" onclick="openApp('game')"><span>🎮</span>Game</div>
+        <div class="icon" onclick="openApp('bin')"><span>🗑</span>Recycle</div>
+
+        <div class="notify" id="notifyPanel">
+            <h4>Notifications</h4>
+            <div id="notifyList"></div>
+        </div>
+
+        <div class="taskbar">
+            <button onclick="toggleNotify()">🔔</button>
+            <button onclick="toggleDark()">🌙</button>
+            <div id="dateTime"></div>
+            <div id="battery">🔋</div>
+            <div id="wifi"></div>
+            <div>🔊 <input type="range" min="0" max="100" value="50" id="volume"></div>
+            <div id="temp"></div>
+        </div>
+
     </div>
 
-  </div>
+    <script>
 
-  <script src="script.js"></script>
+        /* Unlock */
+        function unlock() {
+            if (document.getElementById("pass").value === "1234") {
+                document.getElementById("lock").style.display = "none";
+                addNotification("Welcome to Ultra Web OS 🚀");
+            } else alert("Wrong Password");
+        }
+
+        /* Notification */
+        function toggleNotify() {
+            let p = document.getElementById("notifyPanel");
+            p.style.display = p.style.display === "block" ? "none" : "block";
+        }
+
+        function addNotification(msg) {
+            let div = document.createElement("div");
+            div.className = "notification";
+            div.innerHTML = `<span>${msg}</span>
+<button onclick="this.parentElement.remove()">X</button>`;
+            document.getElementById("notifyList").appendChild(div);
+        }
+
+        /* Clock */
+        function updateBigClock() {
+            document.getElementById("bigClock").innerText =
+                new Date().toLocaleTimeString();
+        }
+        setInterval(updateBigClock, 1000);
+        updateBigClock();
+
+        function updateClock() {
+            document.getElementById("dateTime").innerText =
+                new Date().toLocaleDateString();
+        }
+        setInterval(updateClock, 60000);
+        updateClock();
+
+        /* Temperature */
+        function updateTemp() {
+            let t = Math.floor(Math.random() * 8) + 25;
+            document.getElementById("temp").innerText = "🌡 " + t + "°C";
+        }
+        updateTemp();
+        setInterval(updateTemp, 10000);
+
+        /* Battery */
+        if (navigator.getBattery) {
+            navigator.getBattery().then(function (b) {
+                function u() {
+                    document.getElementById("battery").innerText =
+                        "🔋 " + Math.floor(b.level * 100) + "%";
+                }
+                u();
+                b.onlevelchange = u;
+            });
+        }
+
+        /* Wifi */
+        function updateWifi() {
+            document.getElementById("wifi").innerText =
+                navigator.onLine ? "📶 Online" : "❌ Offline";
+        }
+        window.addEventListener("online", updateWifi);
+        window.addEventListener("offline", updateWifi);
+        updateWifi();
+
+        /* Open App */
+        function openApp(name) {
+            addNotification(name.toUpperCase() + " opened");
+
+            let win = document.createElement("div");
+            win.className = "window";
+
+            let content = "This is " + name + " app.";
+
+            if (name === "notes") {
+                content = `<textarea id="noteArea" style="width:100%;height:150px"></textarea>
+<br><br>
+<button onclick="saveNote()">Save</button>`;
+            }
+
+            if (name === "game") {
+                content = `<p>Click fast!</p>
+<button onclick="this.innerText=parseInt(this.innerText||0)+1">0</button>`;
+            }
+
+            if (name === "bin") {
+                content = "Recycle Bin is empty 🗑";
+            }
+
+            win.innerHTML =
+                `<div class="title">${name.toUpperCase()}
+<button onclick="this.parentElement.parentElement.remove()">X</button>
+</div>
+<div class="content">${content}</div>`;
+
+            document.getElementById("desktop").appendChild(win);
+
+            /* Drag */
+            let isDown = false, offsetX, offsetY;
+            let title = win.querySelector(".title");
+            title.onmousedown = function (e) {
+                isDown = true;
+                offsetX = e.clientX - win.offsetLeft;
+                offsetY = e.clientY - win.offsetTop;
+                document.onmousemove = function (e) {
+                    if (!isDown) return;
+                    win.style.left = e.clientX - offsetX + "px";
+                    win.style.top = e.clientY - offsetY + "px";
+                };
+                document.onmouseup = function () { isDown = false; }
+            };
+        }
+
+        /* Save Note */
+        function saveNote() {
+            let text = document.getElementById("noteArea").value;
+            localStorage.setItem("note", text);
+            addNotification("Note Saved 💾");
+        }
+
+    </script>
+
 </body>
 
 </html>
